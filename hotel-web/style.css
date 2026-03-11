@@ -1,0 +1,902 @@
+/* 
+ * The Grand Hotel - Hlavní styly
+ * Studentský projekt - jednoduchý elegantní design
+ */
+
+/* ========== ZÁKLADNÍ NASTAVENÍ ========== */
+:root {
+    /* Barevná paleta - teplé tóny */
+    --color-primary: #3d2914;        /* Tmavě hnědá */
+    --color-primary-light: #5c3d1e;  /* Světlejší hnědá */
+    --color-secondary: #c9a962;      /* Zlatá */
+    --color-secondary-light: #d4b978; /* Světlejší zlatá */
+    --color-bg: #faf8f5;             /* Krémové pozadí */
+    --color-bg-dark: #f5f0e8;        /* Tmavší krémová */
+    --color-text: #333333;           /* Hlavní text */
+    --color-text-light: #666666;     /* Světlejší text */
+    --color-white: #ffffff;
+    --color-border: #e0d5c5;         /* Barva rámečků */
+    
+    /* Fonty */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Open Sans', Arial, sans-serif;
+    
+    /* Mezery */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+    --space-xxl: 6rem;
+    
+    /* Přechody */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* Reset a základní styly */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+/* Kontejner pro omezení šířky */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+}
+
+/* ========== TYPOGRAFIE ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-primary);
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin-bottom: var(--space-sm);
+}
+
+h4 {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-xs);
+}
+
+p {
+    margin-bottom: var(--space-sm);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* ========== HLAVIČKA ========== */
+.main-header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+/* Navigace */
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--space-md);
+}
+
+.nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-secondary);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+/* Mobilní menu tlačítko */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: all var(--transition-fast);
+}
+
+/* ========== HLAVNÍ OBSAH ========== */
+main {
+    min-height: calc(100vh - 80px - 300px);
+}
+
+/* ========== HERO SEKCE ========== */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(61, 41, 20, 0.7),
+        rgba(61, 41, 20, 0.5)
+    ), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%235c3d1e" width="1200" height="800"/><text fill="%23c9a962" font-family="serif" font-size="24" x="50%25" y="50%25" text-anchor="middle">Hotelový bazén - placeholder</text></svg>');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    padding: var(--space-md);
+    max-width: 800px;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 400;
+    color: var(--color-white);
+    margin-bottom: var(--space-sm);
+    letter-spacing: 3px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--color-secondary-light);
+    margin-bottom: var(--space-md);
+    letter-spacing: 1px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ========== TLAČÍTKA ========== */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border-color: var(--color-secondary);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* ========== SEKCE ========== */
+.section {
+    padding: var(--space-xxl) 0;
+}
+
+.section-light {
+    background-color: var(--color-white);
+}
+
+.section-dark {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.section-dark h2,
+.section-dark h3 {
+    color: var(--color-white);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ========== KARTY ========== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-md);
+}
+
+.card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    transition: all var(--transition-normal);
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.card-title {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-xs);
+}
+
+.card-text {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-sm);
+}
+
+/* ========== POKOJE ========== */
+.room-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.room-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.room-image {
+    width: 100%;
+    height: 250px;
+    background-color: var(--color-bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.room-content {
+    padding: var(--space-md);
+}
+
+.room-title {
+    font-size: 1.4rem;
+    margin-bottom: var(--space-xs);
+}
+
+.room-description {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-sm);
+}
+
+.room-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+}
+
+.room-price {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.room-price span {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    font-weight: 400;
+}
+
+/* ========== NABÍDKY ========== */
+.offer-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+}
+
+.offer-card:hover {
+    border-color: var(--color-secondary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.offer-badge {
+    display: inline-block;
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+
+.offer-title {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-xs);
+}
+
+.offer-text {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-sm);
+}
+
+/* ========== KONTAKT ========== */
+.contact-banner {
+    height: 400px;
+    background: linear-gradient(
+        rgba(61, 41, 20, 0.6),
+        rgba(61, 41, 20, 0.4)
+    ), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%233d2914" width="1200" height="400"/><text fill="%23c9a962" font-family="serif" font-size="20" x="50%25" y="50%25" text-anchor="middle">Hotelový interiér - placeholder</text></svg>');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-banner-content {
+    text-align: center;
+    color: var(--color-white);
+}
+
+.contact-banner-title {
+    font-size: 3rem;
+    color: var(--color-white);
+    margin-bottom: var(--space-xs);
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.contact-info-box {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.contact-info-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-primary);
+}
+
+.contact-info-box p {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-xs);
+}
+
+.contact-info-box a {
+    color: var(--color-secondary);
+}
+
+.contact-info-box a:hover {
+    color: var(--color-primary);
+}
+
+/* ========== FORMULÁŘE ========== */
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: var(--space-lg);
+}
+
+.form-group {
+    margin-bottom: var(--space-sm);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+}
+
+.form-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    transition: border-color var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-error {
+    color: #c0392b;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    display: none;
+}
+
+.form-error.visible {
+    display: block;
+}
+
+.form-input.error {
+    border-color: #c0392b;
+}
+
+/* ========== DETAIL POKOJE ========== */
+.room-detail-header {
+    text-align: center;
+    padding: var(--space-lg) 0;
+}
+
+.room-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, 200px);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.gallery-main {
+    grid-row: span 2;
+    background-color: var(--color-bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+}
+
+.gallery-thumb {
+    background-color: var(--color-bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+}
+
+.room-detail-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.room-features {
+    list-style: none;
+}
+
+.room-features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-light);
+}
+
+.room-features li::before {
+    content: '✓ ';
+    color: var(--color-secondary);
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.room-plan {
+    background-color: var(--color-bg-dark);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.room-plan-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    border: 1px dashed var(--color-border);
+}
+
+/* ========== PATIČKA ========== */
+.main-footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--space-lg) 0 var(--space-sm);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--color-white);
+    margin-bottom: var(--space-sm);
+}
+
+.footer-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+.footer-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-list a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+.footer-list a:hover {
+    color: var(--color-secondary);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.social-link {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+    text-align: center;
+    line-height: 40px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--space-sm);
+    text-align: center;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ========== OZNÁMENÍ ========== */
+.alert {
+    padding: var(--space-sm);
+    margin-bottom: var(--space-md);
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+/* ========== RŮZNÉ ========== */
+.text-center {
+    text-align: center;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+/* ========== RESPONZIVITA ========== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .main-header .container {
+        height: 70px;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .main-nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition-normal);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .main-nav.open {
+        max-height: 300px;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: var(--space-sm);
+    }
+    
+    .nav-link {
+        display: block;
+        padding: 1rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+    
+    .nav-link::after {
+        display: none;
+    }
+    
+    .section {
+        padding: var(--space-lg) 0;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .room-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    
+    .gallery-main {
+        grid-row: span 1;
+        height: 250px;
+    }
+    
+    .room-detail-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .contact-banner-title {
+        font-size: 2rem;
+    }
+}

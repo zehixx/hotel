@@ -1,0 +1,48 @@
+# The Grand Hotel - Apache konfigurace
+# Studentský projekt
+
+# Zakázání zobrazení obsahu adresáře
+Options -Indexes
+
+# Povolení přepisování URL
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Přesměrování na HTTPS (volitelné - odkomentujte pokud máte SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+    
+    # Odstranění .php přípony z URL (volitelné)
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteCond %{REQUEST_FILENAME}.php -f
+    # RewriteRule ^([^/]+)/?$ $1.php [L]
+</IfModule>
+
+# Nastavení kódování
+AddDefaultCharset UTF-8
+
+# Komprese (pokud je dostupná)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+</IfModule>
+
+# Cacheování statických souborů
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# Ochrana přístupu k citlivým souborům
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(reservations\.txt)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
